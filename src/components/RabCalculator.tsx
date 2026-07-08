@@ -77,9 +77,19 @@ export default function RabCalculator() {
   const ceilingVisualHeight = 40 + verticalRatio * 40; // 40px to 80px
 
   const triggerCustomerService = () => {
-    const text = `Halo Admin Sukma Anugrah Seroja, saya ingin berkonsultasi mengenai RAB ruangan saya dengan ukuran:\nDinding A: ${wallA}m\nDinding B: ${wallB}m\nDinding C: ${wallC}m\nDinding D: ${wallD}m\nTinggi Plafond: ${ceilingHeight}m.\nMohon info dan estimasi kasarnya. Terima kasih!`;
-    const encodedText = encodeURIComponent(text);
-    window.open(`https://wa.me/62${COMPANY_INFO.whatsapp1.replace(/[^0-9]/g, '')}?text=${encodedText}`, '_blank');
+    const element = document.getElementById('survey-form-section');
+    if (element) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
   };
 
   const scrollToInteriorMep = () => {

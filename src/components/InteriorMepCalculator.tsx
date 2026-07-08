@@ -986,18 +986,26 @@ export default function InteriorMepCalculator() {
                 <ArrowRight className="h-4 w-4" />
               </button>
             ) : (
-              <a
+              <button
                 id="btn-imep-wa-direct"
-                href={`https://wa.me/62${COMPANY_INFO.whatsapp1.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-                  `Halo Admin Bintang Utama Kontraktor, saya baru saja melakukan simulasi RAB di kalkulator website dengan Grand Total: ${formatIDR(grandTotal)}.\nUkuran Ruang: ${length}x${width}x${ceiling}m.\nMohon info selanjutnya.`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#C89A2B] hover:bg-opacity-95 text-white px-6 py-3 rounded-xl font-semibold text-sm flex items-center space-x-1.5 shadow-md"
+                onClick={() => {
+                  const el = document.getElementById('survey-form-section');
+                  if (el) {
+                    const offset = 80;
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = el.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    window.scrollTo({
+                      top: elementPosition - offset,
+                      behavior: 'smooth'
+                    });
+                  }
+                }}
+                className="bg-[#C89A2B] hover:bg-opacity-95 text-white px-6 py-3 rounded-xl font-semibold text-sm flex items-center space-x-1.5 shadow-md cursor-pointer"
               >
-                <span>Hubungi WA Admin</span>
+                <span>Lanjut ke Form Survey</span>
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </button>
             )}
           </div>
 

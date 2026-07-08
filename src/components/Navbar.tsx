@@ -119,16 +119,14 @@ export default function Navbar() {
           </div>
 
           <div className="hidden lg:flex items-center">
-            <a
+            <button
               id="nav-cta-whatsapp"
-              href={`https://wa.me/62${COMPANY_INFO.whatsapp1.replace(/[^0-9]/g, '')}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={() => scrollToSection('survey-form-section')}
               className="bg-[#C89A2B] hover:bg-opacity-90 text-white font-medium text-sm px-5 py-2.5 rounded-md flex items-center space-x-2 transition-all duration-200 cursor-pointer"
             >
               <Phone className="h-4 w-4" />
               <span>Konsultasi Gratis</span>
-            </a>
+            </button>
           </div>
 
           {/* Mobile Hamburger Menu */}
@@ -197,16 +195,17 @@ export default function Navbar() {
           >
             FAQ
           </button>
-          <a
+          <button
             id="mobile-nav-cta-whatsapp"
-            href={`https://wa.me/62${COMPANY_INFO.whatsapp1.replace(/[^0-9]/g, '')}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full text-center bg-[#C89A2B] text-white py-3 rounded-md font-medium flex items-center justify-center space-x-2 shadow-md hover:bg-opacity-95"
+            onClick={() => {
+              scrollToSection('survey-form-section');
+              setIsOpen(false);
+            }}
+            className="w-full text-center bg-[#C89A2B] text-white py-3 rounded-md font-medium flex items-center justify-center space-x-2 shadow-md hover:bg-opacity-95 cursor-pointer"
           >
             <Phone className="h-5 w-5" />
-            <span>Hubungi WhatsApp</span>
-          </a>
+            <span>Formulir Survey</span>
+          </button>
         </div>
       )}
     </nav>
